@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Backgrounds */
+    --background: 0 0% 100%;
+    --foreground: 340 10% 15%;
+
+    /* Card colors */
+    --card: 0 0% 100%;
+    --card-foreground: 340 10% 15%;
+
+    /* Popover */
+    --popover: 0 0% 100%;
+    --popover-foreground: 340 10% 15%;
+
+  /* Primary - Vivid Magenta/Coral (more saturated/brighter) */
+  --primary: 330 90% 60%;
+  --primary-foreground: 0 0% 100%;
+  --primary-hover: 330 90% 50%;
+
+  /* Secondary - Vivid Cyan/Teal (brighter) */
+  --secondary: 185 85% 50%;
+  --secondary-foreground: 0 0% 100%;
+  --secondary-hover: 185 85% 40%;
+
+    /* Muted */
+    --muted: 340 10% 96%;
+    --muted-foreground: 340 8% 45%;
+
+  /* Accent - Electric Gradient Accent */
+  --accent: 290 95% 92%;
+  --accent-foreground: 330 90% 40%;
+
+    /* Destructive */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Borders and inputs */
+    --border: 340 10% 90%;
+    --input: 340 10% 90%;
+    --ring: 350 85% 65%;
+
+    /* Border radius */
+    --radius: 0.75rem;
+
+  /* Gradients - saturated and punchy */
+  --gradient-primary: linear-gradient(135deg, hsl(330 90% 60%) 0%, hsl(300 85% 55%) 60%, hsl(185 85% 50%) 100%);
+  --gradient-secondary: linear-gradient(135deg, hsl(185 85% 50%) 0%, hsl(200 80% 45%) 100%);
+  --gradient-hero: linear-gradient(135deg, hsl(330 90% 60% / 0.95) 0%, hsl(185 85% 50% / 0.95) 100%);
+    
+    /* Shadows */
+  --shadow-soft: 0 4px 12px hsl(320 12% 12% / 0.12);
+  --shadow-medium: 0 8px 24px hsl(320 14% 10% / 0.16);
+  --shadow-large: 0 12px 48px hsl(320 14% 10% / 0.2);
+  /* stronger, colored glow for vibrant look */
+  --shadow-glow: 0 0 36px hsl(330 90% 60% / 0.38);
+
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --background: 340 15% 8%;
+    --foreground: 0 0% 95%;
+
+    --card: 340 12% 12%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 340 12% 12%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 350 85% 65%;
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 350 85% 75%;
+
+    --secondary: 175 70% 55%;
+    --secondary-foreground: 0 0% 100%;
+    --secondary-hover: 175 70% 65%;
+
+    --muted: 340 12% 18%;
+    --muted-foreground: 340 8% 65%;
+
+    --accent: 340 12% 18%;
+    --accent-foreground: 350 85% 65%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 340 12% 18%;
+    --input: 340 12% 18%;
+    --ring: 350 85% 65%;
+
+    --shadow-soft: 0 2px 8px hsl(0 0% 0% / 0.4);
+    --shadow-medium: 0 4px 16px hsl(0 0% 0% / 0.5);
+    --shadow-large: 0 8px 32px hsl(0 0% 0% / 0.6);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  .text-gradient-primary {
+    @apply bg-gradient-to-r from-primary to-primary-hover bg-clip-text text-transparent;
+  }
+  
+  .text-gradient-secondary {
+    @apply bg-gradient-to-r from-secondary to-secondary-hover bg-clip-text text-transparent;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
